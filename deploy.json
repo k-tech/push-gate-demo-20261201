@@ -1,0 +1,24 @@
+{
+  "apiVersion": "publish.techmob/v1",
+  "services": [
+    {
+      "name": "web",
+      "kind": "web",
+      "build": {
+        "type": "dockerfile",
+        "context": ".",
+        "dockerfile": "Dockerfile"
+      },
+      "http": {
+        "port": 8080,
+        "healthPath": "/",
+        "public": true,
+        "primary": true
+      },
+      "resources": {
+        "memoryMiB": 128,
+        "cpu": 0.25
+      }
+    }
+  ]
+}
